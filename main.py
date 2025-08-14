@@ -16,18 +16,17 @@ dp = Dispatcher()
 
 @dp.message(F.photo)
 async def get_photo(message: Message):
-    date_folder = datetime.now().strftime("%Y-%m-%d")
-    global save_path
-    save_path = os.path.join(save_path, date_folder)
-    os.makedirs(save_path, exist_ok=True)
-    photo = message.photo[-1]
-    file_info = await bot.get_file(photo.file_id)
-    file_data = await bot.download_file(file_info.file_path)
-    filename = os.path.join(save_path, f'photo_{photo.file_unique_id}.jpg')
-    with open(filename, 'wb') as f:
-        f.write(file_data.read())
-
-    await message.reply(f'Фото сохранено как {filename}')
+    try:
+        date_current = datetime.now().strftime("%Y-%m-%d_%H-%M")
+        os.makedirs(save_path, exist_ok=True)
+        photo = message.photo[-1]
+        file_info = await bot.get_file(photo.file_id)
+        user_id = message.from_user.id
+        filename = os.path.join(save_path, f'{date_current}_{user_id}.jpg')
+        await bot.download_file(file_info.file_path, destination=filename)
+        await message.reply(f'Фото сохранено как {filename}')
+    except Exception as e:
+        await message.reply(f"Ошибка при сохранении фото: {e}")
 
 @dp.message(F.text)
 async def get_text(message: Message):
