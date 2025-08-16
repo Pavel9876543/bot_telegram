@@ -1,0 +1,10 @@
+services:
+  telegram-bot:
+    build: .
+    container_name: mybot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./Photos:/app/Photos # Сохраняем фото на хосте
+    command: python main.py

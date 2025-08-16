@@ -51,7 +51,6 @@ class ImageEditingBot:
         font = ImageFont.truetype("Lobster.ttf", size=60)
         with open(FILE_COLLECTION_PATH, 'r', encoding='utf-8') as f:
             lines = f.readlines()
-            print(lines)
             caption = random.choice(lines).strip()
         bbox = draw.textbbox((0, 0),  caption, font=font)
         text_width, text_height = bbox[2]-bbox[0], bbox[3]-bbox[1]
